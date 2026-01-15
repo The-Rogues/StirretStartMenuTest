@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdwjg1aqp3l07"]
+
+[ext_resource type="Script" uid="uid://o2apcmniu111" path="res://main_menu.gd" id="1_eiy7p"]
+[ext_resource type="Texture2D" uid="uid://dpb17n6yjjn75" path="res://classic-colorful-test-display-pattern-f8ijzx9uelznq6cg-1717425844.jpg" id="1_i26rj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eiy7p"]
+texture = ExtResource("1_i26rj")
+
+[sub_resource type="FontVariation" id="FontVariation_h7a2f"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "GameName"
+script = ExtResource("1_eiy7p")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_eiy7p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.5
+offset_top = -82.0
+offset_right = 121.5
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="GoToWar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_h7a2f")
+theme_override_font_sizes/font_size = 30
+text = "Go To War"
+
+[node name="Settings" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_h7a2f")
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_h7a2f")
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -91.5
+offset_top = 57.0
+offset_right = 91.5
+offset_bottom = 177.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "GameName"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/GoToWar" to="." method="_on_go_to_war_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
